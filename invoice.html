@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice - Campus Canteen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F97316",
+              secondary: "#14B8A6",
+              accent: "#3B82F6",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: white !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-orange-50 to-teal-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md no-print">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <h1 class="text-2xl font-bold text-gray-800">Campus Canteen</h1>
+          <div class="flex items-center space-x-4">
+            <button
+              onclick="window.print()"
+              class="bg-primary text-white px-4 py-2 rounded-md hover:bg-orange-600 transition-colors duration-300">
+              Print Invoice
+            </button>
+            <button
+              onclick="downloadInvoice()"
+              class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-colors duration-300">
+              Download PDF
+            </button>
+            <a
+              href="customer-dashboard.html"
+              class="text-gray-600 hover:text-gray-800 transition-colors duration-300">
+              Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+      <!-- Invoice Container -->
+      <div
+        id="invoiceContainer"
+        class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+        <!-- Invoice Header -->
+        <div class="border-b-2 border-gray-200 pb-6 mb-6">
+          <div class="flex justify-between items-start">
+            <div>
+              <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                Campus Canteen
+              </h1>
+              <p class="text-gray-600">University Campus, Main Building</p>
+              <p class="text-gray-600">Phone: +91 12345 67890</p>
+              <p class="text-gray-600">Email: canteen@university.edu</p>
+            </div>
+            <div class="text-right">
+              <h2 class="text-2xl font-bold text-primary mb-2">INVOICE</h2>
+              <p class="text-gray-600">
+                Invoice #:
+                <span id="invoiceNumber" class="font-semibold"></span>
+              </p>
+              <p class="text-gray-600">
+                Date: <span id="invoiceDate" class="font-semibold"></span>
+              </p>
+              <p class="text-gray-600">
+                Order #: <span id="orderNumber" class="font-semibold"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Bill To:</h3>
+            <div id="customerDetails" class="text-gray-600">
+              <!-- Customer details will be loaded here -->
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">
+              Payment Details:
+            </h3>
+            <div id="paymentDetails" class="text-gray-600">
+              <!-- Payment details will be loaded here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Items Table -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">Order Items:</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-300">
+              <thead>
+                <tr class="bg-gray-50">
+                  <th class="border border-gray-300 px-4 py-2 text-left">
+                    Item
+                  </th>
+                  <th class="border border-gray-300 px-4 py-2 text-center">
+                    Quantity
+                  </th>
+                  <th class="border border-gray-300 px-4 py-2 text-right">
+                    Unit Price
+                  </th>
+                  <th class="border border-gray-300 px-4 py-2 text-right">
+                    Total
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="invoiceItems">
+                <!-- Invoice items will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Invoice Total -->
+        <div class="flex justify-end mb-8">
+          <div class="w-64">
+            <div class="flex justify-between py-2 border-b">
+              <span class="font-medium">Subtotal:</span>
+              <span id="subtotal">₹0.00</span>
+            </div>
+            <div class="flex justify-between py-2 border-b">
+              <span class="font-medium">Tax (5%):</span>
+              <span id="taxAmount">₹0.00</span>
+            </div>
+            <div
+              class="flex justify-between py-3 text-lg font-bold border-t-2 border-gray-300">
+              <span>Total Amount:</span>
+              <span class="text-primary" id="totalAmount">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="border-t-2 border-gray-200 pt-6 text-center text-gray-600">
+          <p class="mb-2">Thank you for your order!</p>
+          <p class="text-sm">
+            This is a computer-generated invoice. No signature required.
+          </p>
+        </div>
+      </div>
+
+      <!-- Back Button -->
+      <div class="text-center mt-8 no-print">
+        <a
+          href="customer-dashboard.html"
+          class="inline-block bg-gray-500 text-white px-6 py-2 rounded-md hover:bg-gray-600 transition-colors duration-300">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/invoice.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        checkAuth("customer");
+        loadInvoiceData();
+      });
+    </script>
+  </body>
+</html>

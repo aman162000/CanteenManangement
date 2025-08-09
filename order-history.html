@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order History - Campus Canteen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F97316",
+              secondary: "#14B8A6",
+              accent: "#3B82F6",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-orange-50 to-teal-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <h1 class="text-2xl font-bold text-gray-800">Campus Canteen</h1>
+          <div class="flex items-center space-x-4">
+            <a
+              href="customer-dashboard.html"
+              class="text-gray-600 hover:text-gray-800 transition-colors duration-300">
+              Dashboard
+            </a>
+            <button
+              onclick="logout()"
+              class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Order History</h2>
+        <p class="text-gray-600">
+          View your previous orders and track their status
+        </p>
+      </div>
+
+      <!-- Order History -->
+      <div id="orderHistoryContainer" class="max-w-4xl mx-auto space-y-6">
+        <!-- Order history will be loaded here -->
+      </div>
+
+      <!-- Back to Dashboard -->
+      <div class="text-center mt-8">
+        <a
+          href="customer-dashboard.html"
+          class="inline-block bg-gray-500 text-white px-6 py-2 rounded-md hover:bg-gray-600 transition-colors duration-300">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        checkAuth("customer");
+        displayOrderHistory();
+      });
+    </script>
+  </body>
+</html>

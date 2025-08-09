@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Campus Canteen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F97316",
+              secondary: "#14B8A6",
+              accent: "#3B82F6",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-teal-50 to-blue-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <h1 class="text-2xl font-bold text-gray-800">
+            Campus Canteen - Admin
+          </h1>
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-600">Welcome, Admin</span>
+            <button
+              onclick="logout()"
+              class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+      <!-- Dashboard Header -->
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Admin Dashboard</h2>
+        <p class="text-gray-600">Manage your canteen operations</p>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-12">
+        <!-- View All Orders Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                class="w-8 h-8 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              View All Orders
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Manage customer orders and update their status
+            </p>
+            <a
+              href="all-orders.html"
+              class="inline-block bg-secondary text-white px-6 py-2 rounded-md hover:bg-teal-600 transition-colors duration-300">
+              Manage Orders
+            </a>
+          </div>
+        </div>
+
+        <!-- Manage Menu Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                class="w-8 h-8 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Manage Menu
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Add, edit, or remove menu items from the system
+            </p>
+            <a
+              href="manage-menu.html"
+              class="inline-block bg-primary text-white px-6 py-2 rounded-md hover:bg-orange-600 transition-colors duration-300">
+              Manage Menu
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-secondary" id="totalOrders">
+            0
+          </div>
+          <div class="text-gray-600">Total Orders</div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-yellow-500" id="pendingOrders">
+            0
+          </div>
+          <div class="text-gray-600">Pending Orders</div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-green-500" id="deliveredOrders">
+            0
+          </div>
+          <div class="text-gray-600">Delivered Orders</div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-primary" id="menuItems">0</div>
+          <div class="text-gray-600">Menu Items</div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="mt-12 max-w-4xl mx-auto">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-4">
+            Recent Orders
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr class="border-b">
+                  <th class="text-left py-2">Order ID</th>
+                  <th class="text-left py-2">Customer</th>
+                  <th class="text-left py-2">Total</th>
+                  <th class="text-left py-2">Status</th>
+                  <th class="text-left py-2">Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersTable">
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-gray-500">
+                    No orders found
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        checkAuth("admin");
+        loadAdminDashboardStats();
+        loadRecentOrders();
+      });
+
+      function loadAdminDashboardStats() {
+        const orders = getAllOrders();
+        const menuItems = getMenuItems();
+
+        const totalOrders = orders.length;
+        const pendingOrders = orders.filter(
+          (order) => order.status === "Pending"
+        ).length;
+        const deliveredOrders = orders.filter(
+          (order) => order.status === "Delivered"
+        ).length;
+
+        document.getElementById("totalOrders").textContent = totalOrders;
+        document.getElementById("pendingOrders").textContent = pendingOrders;
+        document.getElementById("deliveredOrders").textContent =
+          deliveredOrders;
+        document.getElementById("menuItems").textContent = menuItems.length;
+      }
+
+      function loadRecentOrders() {
+        const orders = getAllOrders().slice(-5).reverse(); // Get last 5 orders
+        const tbody = document.getElementById("recentOrdersTable");
+
+        if (orders.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" class="text-center py-4 text-gray-500">No orders found</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = orders
+          .map((order) => {
+            const statusClass =
+              order.status === "Pending"
+                ? "text-yellow-600 bg-yellow-100"
+                : "text-green-600 bg-green-100";
+            return `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="py-2">${order.orderId}</td>
+                        <td class="py-2">${order.customerName}</td>
+                        <td class="py-2">₹${order.totalAmount.toFixed(2)}</td>
+                        <td class="py-2">
+                            <span class="px-2 py-1 rounded-full text-xs ${statusClass}">
+                                ${order.status}
+                            </span>
+                        </td>
+                        <td class="py-2">${new Date(
+                          order.orderDate
+                        ).toLocaleDateString()}</td>
+                    </tr>
+                `;
+          })
+          .join("");
+      }
+    </script>
+  </body>
+</html>

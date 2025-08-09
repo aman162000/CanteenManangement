@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard - Campus Canteen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F97316",
+              secondary: "#14B8A6",
+              accent: "#3B82F6",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-orange-50 to-teal-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <h1 class="text-2xl font-bold text-gray-800">Campus Canteen</h1>
+          <div class="flex items-center space-x-4">
+            <span id="welcomeMessage" class="text-gray-600"></span>
+            <button
+              onclick="logout()"
+              class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+      <!-- Dashboard Header -->
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">
+          Customer Dashboard
+        </h2>
+        <p class="text-gray-600">Welcome to your food ordering hub</p>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <!-- View Menu Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                class="w-8 h-8 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">View Menu</h3>
+            <p class="text-gray-600 mb-4">
+              Browse available food items and search by category
+            </p>
+            <a
+              href="view-menu.html"
+              class="inline-block bg-primary text-white px-6 py-2 rounded-md hover:bg-orange-600 transition-colors duration-300">
+              Browse Menu
+            </a>
+          </div>
+        </div>
+
+        <!-- Place Order Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                class="w-8 h-8 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M17 21a2 2 0 100-4 2 2 0 000 4zM9 21a2 2 0 100-4 2 2 0 000 4z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Place Order
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Select items and quantities to place your order
+            </p>
+            <a
+              href="place-order.html"
+              class="inline-block bg-secondary text-white px-6 py-2 rounded-md hover:bg-teal-600 transition-colors duration-300">
+              Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Order History Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                class="w-8 h-8 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Order History
+            </h3>
+            <p class="text-gray-600 mb-4">
+              View your previous orders and track status
+            </p>
+            <a
+              href="order-history.html"
+              class="inline-block bg-accent text-white px-6 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300">
+              View History
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="mt-12 grid md:grid-cols-3 gap-6 max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-primary" id="totalOrders">0</div>
+          <div class="text-gray-600">Total Orders</div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-secondary" id="pendingOrders">
+            0
+          </div>
+          <div class="text-gray-600">Pending Orders</div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+          <div class="text-2xl font-bold text-accent">
+            ₹<span id="totalSpent">0</span>
+          </div>
+          <div class="text-gray-600">Total Spent</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        checkAuth("customer");
+        loadDashboardStats();
+      });
+
+      function loadDashboardStats() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+
+        document.getElementById(
+          "welcomeMessage"
+        ).textContent = `Welcome, ${currentUser.name}`;
+
+        const orders = getOrdersForUser(currentUser.userId);
+        const totalOrders = orders.length;
+        const pendingOrders = orders.filter(
+          (order) => order.status === "Pending"
+        ).length;
+        const totalSpent = orders
+          .filter((order) => order.status === "Delivered")
+          .reduce((sum, order) => sum + order.totalAmount, 0);
+
+        document.getElementById("totalOrders").textContent = totalOrders;
+        document.getElementById("pendingOrders").textContent = pendingOrders;
+        document.getElementById("totalSpent").textContent =
+          totalSpent.toFixed(2);
+      }
+    </script>
+  </body>
+</html>
